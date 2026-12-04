@@ -19,8 +19,17 @@ const MU = [4.712229, 0.017618, 0.006842, 0.524672, 1.389871, 3.572775, 1.193161
 const SD = [1.546112, 0.080817, 0.013589, 0.298470, 0.774814, 1.581743, 0.402776, 0.293882, 0.350740, 1.621902, 0.602565, 0.528077, 0.980956, 0.725248];
 
 const GATE_DRIFT = 1.07; // below this, the week looks like a no-breakout week: answer []
-const PICK_P = 0.20; // include a pick only when its breakout probability is at least this
-const AGE_CUTOFF = 70; // no practice breakout was older than 59 days; 70 leaves margin
+const PICK_P = 0.235; // include a pick only when its breakout probability is at least this.
+// Measured on the 12 practice snapshots (kit checker, exact DCG) and confirmed
+// by leave-one-snapshot-out refits: 0.235 beats 0.20 (mean breakout-case score
+// 0.650 vs 0.590 in-sample, 0.594 vs 0.550 out-of-sample) by dropping marginal
+// picks that are wrong more often than right; 0.25+ starts dropping real
+// breakouts (p03, p06). All 12 practice cases still pass at 0.235 (92/100).
+const AGE_CUTOFF = 60; // no practice breakout was older than 59 days (68 breakouts,
+// max age 59); the 60-70 band holds 58 eligible games in practice and none
+// of them reaches even p=0.20, so it contributes only false-positive risk.
+// Tightened from 70 after measuring: identical practice scores (92/100),
+// strictly less room for an old-game false pick on unseen weeks.
 const MAX_PICKS = 10;
 
 type Game = {
